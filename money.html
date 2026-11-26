@@ -1,0 +1,313 @@
+<title>Money Resistance Wheel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, gentle and private
+   IDEA the feelings wheel turned on money: from the broad area of resistance out to the exact block
+   PICTURE the full three-ring wheel, lit along the path you choose
+   COLOUR white or deep plum-black ground; the wheel's six hues do all the colour work
+   TYPE Sora display + Inter text
+   LAYOUT laptop: wheel left, guided step card right; phone: title, wheel, card, then collection and journal */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15131b);--ink:light-dark(#1d1a24,#f1eef6);--soft:light-dark(#5f5a6b,#b5afc2);--line:light-dark(#e4e0ea,#2e2a38);--card:light-dark(#f6f4f9,#1f1c27);--btn:light-dark(#ffffff,#272330)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.word{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,32px)}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:24px}
+.head p{margin:8px 0 0;color:var(--soft);max-width:56ch}
+.stats{display:flex;gap:28px}
+.stat b{display:block;font:700 28px/1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--soft)}
+.first{display:grid;gap:clamp(20px,3vw,48px);align-items:start}
+@media(min-width:900px){.first{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.wheelbox{width:100%;max-width:640px;margin:0 auto;aspect-ratio:1}
+.wheelbox svg{width:100%;height:100%;display:block;overflow:visible}
+.seg{cursor:pointer;transition:opacity .35s}
+.seg path{stroke:var(--bg);stroke-width:2;transition:transform .35s;transform-origin:300px 300px}
+.seg text{fill:#1d1a24;pointer-events:none;font-family:Inter,sans-serif}
+.seg.dim{opacity:.18}
+.seg.sel path{transform:scale(1.025)}
+.seg:hover path,.seg:focus-visible path{filter:brightness(1.07)}
+.seg:focus{outline:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,32px)}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--soft);margin-bottom:14px;min-height:22px}
+.crumbs button{border:0;background:none;color:inherit;font:inherit;padding:2px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.prompt{font:600 22px/1.25 Sora,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:0 0 18px;font-size:15px}
+.choices{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.ch{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;min-height:56px;transition:transform .15s,border-color .15s}
+.ch:hover,.ch:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+.ch:active{transform:translateY(1px)}
+.ch i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:5px}
+.ch b{display:block;font-weight:600}
+.ch small{display:block;color:var(--soft);font-size:13.5px;line-height:1.4}
+.ch.wide{grid-column:1/-1}
+.link{border:0;background:none;color:var(--ink);font:500 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0;margin-top:8px}
+.word{font-size:clamp(40px,5vw,56px);color:var(--ink)}
+.swatch{height:8px;border-radius:4px;background:var(--c);width:72px;margin:14px 0 16px}
+.def{font-size:18px;margin:0 0 16px}
+.ask{border-left:4px solid var(--c);padding:4px 0 4px 14px;margin:0 0 20px}
+.ask b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+label.q{display:block;font-weight:600;font-size:15px;margin:0 0 8px}
+.dots{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.dots button{width:44px;height:44px;border-radius:50%;border:2px solid var(--c);background:var(--btn);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.dots button.on{background:var(--c);color:#1d1a24}
+input.task,textarea{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:84px;resize:vertical;margin-bottom:16px}
+.go{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 16px Inter,sans-serif;padding:14px 22px;cursor:pointer;min-height:48px}
+.go:hover{opacity:.9}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:5;max-width:calc(100vw - 32px)}
+.alt{background:var(--card);border-top:1px solid var(--line)}
+.coll{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin-top:20px}
+.col h3{font-size:17px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.col h3 i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13.5px;padding:4px 10px;border-radius:999px;border:1.5px dashed var(--line);color:var(--soft)}
+.chip.got{border:1.5px solid var(--c);background:var(--c);color:#1d1a24;font-weight:500}
+.jhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.entries{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.entry .tag{font:600 15px Inter,sans-serif;padding:6px 12px;border-radius:10px;background:var(--c);color:#1d1a24;white-space:nowrap}
+.entry .meta{font-size:13.5px;color:var(--soft)}
+.entry p{margin:4px 0 0;overflow-wrap:anywhere}
+.entry .x{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;cursor:pointer;padding:6px}
+.entry.ex{opacity:.6}
+.small{font-size:13.5px;color:var(--soft)}
+.tap{background:var(--btn);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 20px}
+.tap>b{display:block;font-size:13px;color:var(--soft);font-weight:500;margin-bottom:6px}
+.vid{display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
+.vid:hover span{text-decoration:underline;text-underline-offset:3px}
+.vid i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);position:relative}
+.vid i::after{content:'';position:absolute;left:16px;top:13px;border-left:12px solid #1d1a24;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.vid small{display:block;font-weight:400;color:var(--soft);font-size:13.5px;margin-top:2px}
+.tap p{margin:10px 0 0;font-size:13.5px;color:var(--soft)}
+.tap p a{color:var(--ink)}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-bottom:6px}
+.scale button{height:42px;border-radius:10px;border:2px solid var(--c);background:var(--btn);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;padding:0}
+.scale button.on{background:var(--c);color:#1d1a24}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:18px}
+.go.ghost{background:none;color:var(--ink);border:2px solid var(--ink);margin-bottom:20px}
+.res{border-radius:14px;padding:14px 16px;margin:0 0 14px;background:color-mix(in srgb,var(--c) 22%,var(--btn))}
+.res b{display:block;font-size:17px}
+.rounds{font-size:13.5px;color:var(--soft);margin:0 0 10px}
+.note{margin-top:28px;font-size:13.5px;color:var(--soft);max-width:70ch}
+@media(max-width:600px){.entry{grid-template-columns:minmax(0,1fr) auto}.entry .tag{justify-self:start}.entry>div{grid-column:1/-1}.stats{gap:20px}.stat b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.seg,.seg path,.ch{transition:none}.seg.sel path{transform:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Money Resistance Wheel</h1>
+      <p>Earning it, receiving it, keeping it, owning it. Start with the broad area in the centre and work outward until you can name exactly where you push money away.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="first">
+    <div class="wheelbox"><svg id="wheel" viewBox="0 0 600 600" role="group" aria-label="Money resistance wheel"></svg></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Blocks you've named</h2>
+  <p class="small" id="collsum"></p>
+  <div class="coll" id="coll"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="jhead"><h2>Journal</h2><div id="clear"></div></div>
+  <ul class="entries" id="entries"></ul>
+  <p class="note">Entries stay in this browser only. The wheel is a reflection aid, not financial advice. For decisions about debt, investing or property, talk to a qualified financial adviser; if money stress is affecting your health, a therapist can help.</p>
+</div></section>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const W=[
+["Earning","#3fa66a","\u201cMoney is hard to make.\u201d","Notice the story about effort, then take one small earning action today.",[
+ ["Struggle","evidence that money can also come with ease",[["Must suffer","Believing money only comes through exhaustion."],["No ease","Easy money feels suspicious or wrong."]]],
+ ["Asking","one clear ask, sent today",[["Raise","Avoiding asking for a raise or a promotion."],["Invoicing","Delaying sending bills or chasing payment."]]],
+ ["Pricing","naming a fair price out loud and holding it",[["Undercharge","Charging less than your work is worth."],["Discounting","Lowering the price before anyone asks."]]],
+ ["Selling","seeing selling as helping the right people find you",[["Pushy","Afraid that selling makes you sleazy."],["Visibility","Hiding instead of letting people know what you offer."]]]]],
+["Receiving","#5b8fd6","\u201cI don't need anything.\u201d","Practise receiving: say thank you, and stop there.",[
+ ["Gifts","a simple thank you, without paying it back",[["Owing","Feeling you must give something back right away."],["Refusing","Turning offers down before you've thought about them."]]],
+ ["Help","letting one person help you this week",[["Burden","Afraid of being a burden if you accept help."],["Self-reliant","Believing you must do it all alone."]]],
+ ["Praise","breathing in a compliment before you answer",[["Deflecting","Brushing off compliments about your work."],["Unworthy","Praise feels like it's meant for someone else."]]],
+ ["Windfalls","letting good fortune stay for a while",[["Suspicious","Unexpected money feels like a trap."],["Give away","Passing good fortune on before you can enjoy it."]]]]],
+["Having","#e9a800","\u201cIt never stays with me.\u201d","Build a container: one account, one amount, left untouched.",[
+ ["Leaking","a pause between wanting and buying",[["Overspending","Money goes out as soon as it comes in."],["Impulse buys","Spending to change how you feel."]]],
+ ["Saving","an automatic transfer on payday",[["Can't save","Nothing ever builds up."],["Raiding","Dipping into savings for things that aren't emergencies."]]],
+ ["Enough","a number that means \u2018enough for now\u2019",[["Scarcity","Never feeling there's enough, whatever the number."],["Hoarding","Afraid to spend even what you planned to."]]],
+ ["Avoiding","ten minutes looking at the numbers, kindly",[["Not looking","Avoiding your balance and statements."],["Debt denial","Not facing what you owe."]]]]],
+["Assets","#e8823a","\u201cProperty is for other people.\u201d","Learn one thing about owning and growing wealth, at your own pace.",[
+ ["Owning","a picture of what owning could look like for you",[["Not for me","Owning a home or land feels out of reach."],["Tied down","Property feels like a trap, not freedom."]]],
+ ["Investing","one small first step and someone trustworthy to ask",[["Risk","Afraid of losing it all."],["Complexity","It feels too complicated to understand."]]],
+ ["Wealth","permission to grow without leaving people behind",[["Standing out","Afraid of being seen as rich or different."],["Envy","Worried others will resent you."]]],
+ ["Upkeep","simple systems, and help with the parts you don't enjoy",[["Overwhelm","Managing what you own feels like too much."],["Losing it","Afraid you'll lose what you build."]]]]],
+["Deserving","#9a74d0","\u201cWho am I to have that?\u201d","Separate your worth from your net worth, then let both grow.",[
+ ["Self-worth","a list of what you already bring",[["Not enough","Feeling you haven't earned it yet."],["Imposter","Afraid they'll find out you're not that good."]]],
+ ["Guilt","remembering that money in good hands can help others",[["Others lack","Having more than others feels wrong."],["Undeserved","Feeling you didn't work hard enough for it."]]],
+ ["Family","honouring where you came from while choosing more",[["Loyalty","Earning more than your parents feels like betrayal."],["Old roles","Growing up as the one without money."]]],
+ ["Ceiling","noticing the dip and staying steady through it",[["Upper limit","Things go wrong whenever you start doing well."],["Sabotage","Undoing your progress just as money arrives."]]]]],
+["Beliefs","#e2605a","\u201cMoney changes people.\u201d","Catch the belief, ask whose voice it is, and choose your own.",[
+ ["Moral","seeing money as a tool that amplifies who you already are",[["Root of evil","Believing money corrupts."],["Greedy","Wanting more feels greedy."]]],
+ ["People","real examples of generous, kind people with money",[["Rich people","Judging wealthy people as bad or selfish."],["Changing","Afraid money will change you or your friendships."]]],
+ ["Spiritual","letting money and meaning sit together",[["Unspiritual","Money feels at odds with your values or faith."],["Detached","Believing you shouldn't care about money."]]],
+ ["Inherited","naming whose belief this was, and writing your own",[["Parents","Echoing what you heard about money at home."],["Never enough","There was never enough, so there never will be."]]]]]
+];
+const YT=id=>'https://www.youtube.com/watch?v='+id;
+const WHO={b:['Brad Yates','https://www.youtube.com/@tapwithbrad/search?query='],j:['Julie Schiffman','https://www.youtube.com/channel/UCsY_jhhhBZj8rbswizC0Ktg/search?query=']};
+// [who, video id, title, m = made for this block | c = closest match]
+const V={
+Earning:['b','_SQAvxEDL7A','Allowing More Money: Clear Unconscious Resistance','m'],Struggle:['b','CK144AlVoiQ','You Are Deserving of the Best (but You Do Have to Earn It)','c'],"No ease":['b','_SQAvxEDL7A','Allowing More Money: Clear Unconscious Resistance','c'],Asking:['b','93Rt2OaiZlM','Asking for What You Want','m'],Raise:['b','93Rt2OaiZlM','Asking for What You Want','m'],Pricing:['b','XHXp7DpaNHg','Know That You Are Worthy','c'],Undercharge:['b','uYNcKECf3jA','Basing Your Self Worth on Your Net Worth?','c'],Selling:['b','U9TJDd37A7k','See Yourself Successful','c'],Pushy:['b','lNe5-2dCsQc','How to Stop Worrying About What Other People Think','c'],Visibility:['b','VRC4RSjqzmk','Of Course You Are Meant to Shine!','c'],
+Receiving:['b','oDS3aUziPGw','Clearing Resistance and Feeling Safe to Receive','m'],Gifts:['j','-LO5ATZrI1Y','Open to Receive: Tapping for Abundance and Opportunities','c'],Owing:['b','Cuwy9qoKQqM','Do You Need to Feel Guilty?','c'],Refusing:['b','oDS3aUziPGw','Clearing Resistance and Feeling Safe to Receive','m'],Help:['b','QtNk-lsUcbs','Experience More Grace','c'],Praise:['b','Iemg-UKMs9o','I Am Enough','c'],Deflecting:['b','XHXp7DpaNHg','Know That You Are Worthy','c'],Unworthy:['b','3ZDoC271dDE','Clear the Nonsense About Not Being Worthy','m'],Windfalls:['j','-LO5ATZrI1Y','Open to Receive: Tapping for Abundance and Opportunities','m'],Suspicious:['b','b1Vd8aDXW9I','Clear Your Financial Fear','c'],"Give away":['b','1FUst0MmhZo','Treat Yourself! (Manage the Fear of Spending Money)','c'],
+Having:['b','eo7eLYv4H_o','Overcome Your Money Resentment and Poor Money Mindset','c'],Leaking:['b','RScRdSdUXYY','Money Magnet Quickie','c'],Saving:['b','j_TjdzGUoXY','Tapping for a Million Dollars: Clear Your Money Blocks','c'],Enough:['b','qZbNnKV0KXs','See More Abundance: Clearing Scarcity Thinking','m'],Scarcity:['b','qZbNnKV0KXs','See More Abundance: Clearing Scarcity Thinking','m'],Hoarding:['b','1FUst0MmhZo','Treat Yourself! (Manage the Fear of Spending Money)','m'],Avoiding:['b','b1Vd8aDXW9I','Clear Your Financial Fear','c'],"Debt denial":['b','8ZlMavwg2iU','Clear Feelings of Shame Around Money','c'],
+Assets:['b','Fg_mdvmnvJo','You Are Rich: Money Beyond Belief','c'],Owning:['b','wo8wRUmdups','Clear Your Resistance to Believing That What You Want Is Possible','c'],"Tied down":['b','AsEPfO22x7o',"Admit That Part of You Doesn't Want It",'c'],Investing:['b','b1Vd8aDXW9I','Clear Your Financial Fear','c'],Complexity:['j','BHoeuLFumbQ','Release Overwhelm','c'],Wealth:['b','Fg_mdvmnvJo','You Are Rich: Money Beyond Belief','m'],"Standing out":['b','VRC4RSjqzmk','Of Course You Are Meant to Shine!','c'],Envy:['b','lNe5-2dCsQc','How to Stop Worrying About What Other People Think','c'],Upkeep:['j','BHoeuLFumbQ','Release Overwhelm','c'],Overwhelm:['j','BHoeuLFumbQ','Release Overwhelm','m'],"Losing it":['b','b1Vd8aDXW9I','Clear Your Financial Fear','c'],
+Deserving:['b','uYNcKECf3jA','Basing Your Self Worth on Your Net Worth?','m'],"Self-worth":['b','XHXp7DpaNHg','Know That You Are Worthy','m'],"Not enough":['b','47Dmy5U9jDE',"Thinking/Feeling You're Not Good Enough",'c'],Imposter:['b','3ZDoC271dDE','Clear the Nonsense About Not Being Worthy','c'],Guilt:['b','Cuwy9qoKQqM','Do You Need to Feel Guilty?','m'],Undeserved:['b','CK144AlVoiQ','You Are Deserving of the Best (but You Do Have to Earn It)','m'],Family:['b','8ZlMavwg2iU','Clear Feelings of Shame Around Money','c'],Ceiling:['b','kl-jUnzXM6Y','Stop Stopping Yourself: Fear of Success','c'],Sabotage:['b','kl-jUnzXM6Y','Stop Stopping Yourself: Fear of Success','m'],
+Beliefs:['b','KK8sS040-qw',"Money Blocks? Here's How to Clear Them",'m'],Moral:['b','eo7eLYv4H_o','Overcome Your Money Resentment and Poor Money Mindset','c'],People:['b','eo7eLYv4H_o','Overcome Your Money Resentment and Poor Money Mindset','c'],Spiritual:['b','PwX6nP5bfdc','\u201cMoney\u2019s Not Important\u201d','c'],Detached:['b','PwX6nP5bfdc','\u201cMoney\u2019s Not Important\u201d','m'],Inherited:['b','KK8sS040-qw',"Money Blocks? Here's How to Clear Them",'c'],"Never enough":['b','qZbNnKV0KXs','See More Abundance: Clearing Scarcity Thinking','m']};
+function vidFor(i,j,k){
+ const c=W[i],names=[k!=null?c[4][j][2][k][0]:null,j!=null?c[4][j][0]:null,c[0]].filter(Boolean),w=names[0],hit=names.find(n=>V[n]),first=V[hit];
+ const fam=[c[0],...c[4].flatMap(s=>[s[0],...s[2].map(t=>t[0])])].map(n=>V[n]).filter(Boolean);
+ const pool=[first,...fam].filter((v,n,a)=>a.findIndex(x=>x[1]===v[1])===n),m=S.alt%pool.length,v=pool[m];
+ return {w,v,kind:m?'similar video':hit===w&&v[3]==='m'?'made for this block':'closest match'}}
+function tapCard(i,j,k){
+ const c=W[i],{w,v,kind}=vidFor(i,j,k),q=encodeURIComponent(w.toLowerCase());
+ return `<div class="tap" style="--c:${c[1]}"><b>Tap through it</b><a class="vid" href="${YT(v[1])}" target="_blank" rel="noopener"><i></i><span>${v[2]}<small>${WHO[v[0]][0]} on YouTube · ${kind}</small></span></a><p>Search their channels for “${w.toLowerCase()}”: <a href="${WHO.b[1]+q}" target="_blank" rel="noopener">Brad Yates</a> · <a href="${WHO.j[1]+q}" target="_blank" rel="noopener">Julie Schiffman</a>. New to tapping? <a href="${YT('JiD72cZ5mcU')}" target="_blank" rel="noopener">Intro to EFT</a></p></div>`}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cx=300,cy=300,R=[0,96,186,298];
+const pt=(r,a)=>{a=a*Math.PI/180;return[(cx+r*Math.sin(a)).toFixed(2),(cy-r*Math.cos(a)).toFixed(2)]};
+const arc=(r1,r2,a0,a1)=>{const L=a1-a0>180?1:0,p1=pt(r2,a0),p2=pt(r2,a1);
+ return r1?`M${p1}A${r2} ${r2} 0 ${L} 1 ${p2}L${pt(r1,a1)}A${r1} ${r1} 0 ${L} 0 ${pt(r1,a0)}Z`:`M${cx},${cy}L${p1}A${r2} ${r2} 0 ${L} 1 ${p2}Z`};
+const tint=(h,p)=>`color-mix(in srgb,${h} ${p}%,#fff)`;
+function label(t,r,m,size,wt){
+ const f=m>180,rot=f?m+90:m-90,x=f?cx-r:cx+r;
+ return `<text x="${x}" y="${cy}" transform="rotate(${rot} ${cx} ${cy})" text-anchor="middle" dominant-baseline="central" font-size="${size}" font-weight="${wt}">${t}</text>`}
+function seg(key,name,d,fill,lab){return `<g class="seg" data-p="${key}" tabindex="0" role="button" aria-label="${name}"><path d="${d}" fill="${fill}"/>${lab}</g>`}
+let svg='';
+W.forEach((c,i)=>{const a=i*60;
+ svg+=seg(i,c[0],arc(R[0],R[1],a,a+60),tint(c[1],88),label(c[0],50,a+30,c[0].length>9?12.5:13.5,700));
+ c[4].forEach((s,j)=>{const b=a+j*15;
+  svg+=seg(`${i}-${j}`,s[0],arc(R[1],R[2],b,b+15),tint(c[1],58),label(s[0],(R[1]+R[2])/2,b+7.5,s[0].length>9?11.5:13,600));
+  s[2].forEach((t,k)=>{const e=b+k*7.5;
+   svg+=seg(`${i}-${j}-${k}`,t[0],arc(R[2],R[3],e,e+7.5),tint(c[1],32),label(t[0],(R[2]+R[3])/2+4,e+3.75,t[0].length>10?12:13,500))})})});
+$('wheel').innerHTML=svg;
+
+let S,log=[];
+try{log=JSON.parse(localStorage.getItem('mw-log')||'[]')}catch(e){log=[]}
+const persist=()=>{try{localStorage.setItem('mw-log',JSON.stringify(log))}catch(e){}};
+const depth=()=>S.k!=null?3:S.j!=null?2:S.i!=null?1:0;
+const wordOf=(i,j,k)=>k!=null?W[i][4][j][2][k][0]:j!=null?W[i][4][j][0]:W[i][0];
+
+function paintWheel(){
+ const d=depth(),open=S.view==='check'?-1:d;
+ document.querySelectorAll('.seg').forEach(g=>{
+  const p=g.dataset.p.split('-').map(Number),onPath=p.every((v,n)=>[S.i,S.j,S.k][n]===v);
+  let cls='';
+  if(d>0){if(onPath)cls='sel';else{const parent=p.slice(0,-1),next=p.length===open+1&&parent.every((v,n)=>[S.i,S.j,S.k][n]===v);cls=next?'':'dim'}}
+  else if(S.hint!=null&&p[0]!==S.hint)cls='dim';
+  g.setAttribute('class','seg '+cls)})}
+
+function crumbs(){
+ const parts=[`<button data-go="0">Start</button>`];
+ if(S.i!=null)parts.push(`<button data-go="1">${W[S.i][0]}</button>`);
+ if(S.j!=null)parts.push(`<button data-go="2">${W[S.i][4][S.j][0]}</button>`);
+ if(S.k!=null)parts.push(`<span>${wordOf(S.i,S.j,S.k)}</span>`);
+ return `<div class="crumbs">${parts.join(' › ')}</div>`}
+const ch=(c,attr,b,sm,wide)=>`<button class="ch${wide?' wide':''}" style="--c:${c}" ${attr}><i></i><span><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span></button>`;
+
+const QUIZ={
+ start:["Where does it pinch most?",[["Making money",0],["Accepting money, or keeping it","ak"],["Owning property or building wealth",3],["What I believe about money or myself","bm"]]],
+ ak:["Which is harder?",[["Accepting gifts, help or windfalls",1],["Keeping money once it's here",2]]],
+ bm:["Which sounds more like you?",[["\u201cWho am I to have that?\u201d",4],["\u201cMoney is bad, or changes people\u201d",5]]]};
+
+const scale=(nm,val,col)=>`<div class="scale" style="--c:${col}">${[...Array(11).keys()].map(n=>`<button data-${nm}="${n}" class="${val===n?'on':''}" aria-label="${n} out of 10">${n}</button>`).join('')}</div><div class="ends"><span>0 none, it feels easy</span><span>10 strong resistance</span></div>`;
+function tapFlow(c){
+ const r=S.rounds,neg=true;
+ let h=r.length?`<p class="rounds">${r.map((x,m)=>`Round ${m+1}: ${x.b} → ${x.a}`).join(' · ')}</p>`:'';
+ h+=`<label class="q">${r.length?`Round ${r.length+1}: how much resistance before tapping?`:'Before tapping: how much resistance do you feel around this?'}</label>${scale('before',S.before,c[1])}`;
+ if(S.before==null)return h;
+ h+=tapCard(S.i,S.j,S.k);
+ if(!S.tapped)return h+`<button class="go ghost" data-tapped>I've finished tapping</button>`;
+ h+=`<label class="q">After tapping: how much resistance now?</label>${scale('after',S.after,c[1])}`;
+ if(S.after==null)return h;
+ const d=(r.length?r[0].b:S.before)-S.after,tot=r.length?` ${r[0].b} → ${S.after} across ${r.length+1} rounds.`:'';
+ const moved=(d>0?`Down ${d} point${d>1?'s':''}`:d===0?'No change yet':`Up ${-d} point${d<-1?'s':''}`)+(r.length?' in total.':'.');
+ if(!neg)return h+`<div class="res" style="--c:${c[1]}"><b>${S.before} → ${S.after}</b>A pleasant feeling, so there's nothing to bring down. Save it below.${tot}</div>`;
+ if(d>=4||S.after===0)return h+`<div class="res" style="--c:${c[1]}"><b>${moved}</b>That's a real shift.${tot} Save it below, then take one small money step while the resistance is low.</div>`;
+ return h+`<div class="res" style="--c:${c[1]}"><b>${moved}</b>Less than the 4-point drop to aim for.${tot} Choose a next step:</div><div class="choices" style="margin-bottom:20px">${ch(c[1],'data-next="again"','Another round','Same video. Tapping often works in layers.')}${ch(c[1],'data-next="alt"','Try a similar video','A different angle on the same kind of money resistance.')}${ch(c[1],'data-next="wheel"','Check what\'s in the way again','The block may have shifted into a different one. This round is saved first.',1)}</div>`}
+
+function panel(){
+ const c=S.i!=null?W[S.i]:null;let h='';
+ if(S.view==='quiz'){
+  const q=QUIZ[S.q];
+  h=`<div class="crumbs"><button data-go="0">Back to the wheel</button></div><p class="prompt">${q[0]}</p><p class="sub">Go with your first instinct.</p><div class="choices">${q[1].map(o=>ch('var(--soft)',`data-quiz="${o[1]}"`,o[0])).join('')}</div>`}
+ else if(S.view==='core'){
+  h=`${crumbs()}<label class="q" for="task">What money situation is on your mind?</label><input id="task" class="task" placeholder="e.g. asking for a raise, my savings, buying a flat" value="${esc(S.task||'')}" autocomplete="off">
+  <p class="prompt">Broadly, where is the resistance?</p><p class="sub">Pick the closest. The voice in your head is a good clue.</p><div class="choices">${W.map((c,i)=>ch(c[1],`data-p="${i}"`,c[0]+(S.hint===i?' · suggested':''),c[2])).join('')}</div><button class="link" data-quizstart>Not sure? Take a three-question check</button>`}
+ else if(S.view==='sec'){
+  h=`${crumbs()}<p class="prompt">What's behind it?</p><p class="sub">Zoom in one ring.</p><div class="choices">${c[4].map((s,j)=>ch(c[1],`data-p="${S.i}-${j}"`,s[0],s[2].map(t=>t[0]).join(', '))).join('')}${ch(c[1],'data-stay="1"',`Just ${c[0].toLowerCase()}`,'None of these fit. Name the broad kind.',1)}</div>`}
+ else if(S.view==='ter'){
+  const s=c[4][S.j];
+  h=`${crumbs()}<p class="prompt">More precisely?</p><p class="sub">The outer ring. Which one sounds most like you right now?</p><div class="choices">${s[2].map((t,k)=>ch(c[1],`data-p="${S.i}-${S.j}-${k}"`,t[0],t[1])).join('')}${ch(c[1],'data-stay="2"',`Stay with ${s[0].toLowerCase()}`,'Neither is quite right.',1)}</div>`}
+ else{
+  const s=S.j!=null?c[4][S.j]:null,t=S.k!=null?s[2][S.k]:null,w=wordOf(S.i,S.j,S.k);
+  const def=t?t[1]:s?`A kind of ${c[0].toLowerCase()}. More precise blocks: ${s[2].map(x=>x[0]).join(', ')}.`:`The broad kind. More precise: ${c[4].map(x=>x[0]).join(', ')}.`;
+  const need=s?`This usually eases with ${s[1]}.`:c[3];
+  h=`${crumbs()}<p class="sub" style="margin-bottom:6px">${S.task?`Situation: ${esc(S.task)} · `:''}Does this fit?</p><div class="word">${w}</div><div class="swatch" style="--c:${c[1]}"></div><p class="def">${def}</p>
+  <div class="ask" style="--c:${c[1]}"><b>What usually helps</b>${need}</div>${tapFlow(c)}
+  <label class="q" for="note">What happened? (optional)</label><textarea id="note" placeholder="A sentence is plenty">${esc(S.note||'')}</textarea>
+  <div class="row"><button class="go" data-save>Name it and put it away</button><span class="small">+${depth()} point${depth()>1?'s':''} for naming at ring ${depth()}</span></div>`}
+ $('panel').innerHTML=h;paintWheel()}
+
+function stats(){
+ const words=new Set(log.filter(e=>e.k!=null).map(e=>`${e.i}-${e.j}-${e.k}`)),pts=log.reduce((a,e)=>a+(e.k!=null?3:e.j!=null?2:1),0);
+ const prec=log.length?Math.round(100*log.filter(e=>e.k!=null).length/log.length):0;
+ $('stats').innerHTML=[[words.size+'/48','blocks named'],[pts,'granularity points'],[prec+'%','named at the outer ring']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+ $('collsum').textContent=words.size?`You've named ${words.size} of 48 precise blocks. The filled ones show your usual patterns.`:`Each precise block you name fills in here. All 48 are waiting.`;
+ $('coll').innerHTML=W.map((c,i)=>`<div class="col" style="--c:${c[1]}"><h3><i></i>${c[0]}</h3><div class="chips">${c[4].flatMap((s,j)=>s[2].map((t,k)=>`<span class="chip${words.has(`${i}-${j}-${k}`)?' got':''}" title="${esc(t[1])}">${t[0]}</span>`)).join('')}</div></div>`).join('');
+ const fmt=t=>new Date(t).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ const row=(e,n,ex)=>{const c=W[e.i],path=[c[0],e.j!=null?c[4][e.j][0]:null].filter(Boolean).join(' › ');
+  return `<li class="entry${ex?' ex':''}" style="--c:${tint(c[1],60)}"><span class="tag">${wordOf(e.i,e.j,e.k)}</span><div><span class="meta">${ex?'Example · ':''}${fmt(e.t)} · ${esc(path)} · ${e.b!=null?`resistance ${e.b}${e.a!=null?` → ${e.a}`:''}/10${e.r>1?` over ${e.r} rounds`:''}`:e.inten?`intensity ${e.inten}/5`:'not rated'}</span>${e.task?`<p><b>${esc(e.task)}</b></p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}</div>${ex?'<span></span>':`<button class="x" data-del="${n}" aria-label="Delete entry">Delete</button>`}</li>`};
+ $('entries').innerHTML=log.length?log.map((e,n)=>[e,n]).reverse().map(([e,n])=>row(e,n)).join(''):row({i:0,j:1,k:0,b:8,a:3,r:2,t:Date.now()-864e5,task:'Asking for a raise',note:'Drafted the email with three things I delivered this year.'},0,1);
+ $('clear').innerHTML=!log.length?'':S.confirm?`<span class="small">Delete all ${log.length} entries?</span> <button class="link" data-clear="yes">Yes, delete</button> <button class="link" data-clear="no">Cancel</button>`:`<button class="link" data-clear="ask">Clear journal</button>`}
+
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
+const reset=()=>Object.assign(S,{before:null,after:null,tapped:false,rounds:[],alt:0});
+function save(msg,keep){const r=S.rounds,b=r.length?r[0].b:S.before,a=r.length?r[r.length-1].a:null;
+ log.push({t:Date.now(),i:S.i,j:S.j,k:S.k,b,a,r:r.length,task:(S.task||'').trim().slice(0,120),note:(S.note||'').trim().slice(0,600)});persist();toast(msg);S.note='';if(!keep)S.task='';goto(0);stats()}
+function pick(key){reset();const p=String(key).split('-').map(Number);S.i=p[0];S.j=p[1]??null;S.k=p[2]??null;S.hint=null;S.view=['core','sec','ter','check'][p.length];panel()}
+function goto(n){reset();if(n===0){S.i=S.j=S.k=null;S.view='core'}else if(n===1){S.j=S.k=null;S.view='sec'}else{S.k=null;S.view='ter'}panel()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-p],[data-go],[data-quiz],[data-quizstart],[data-stay],[data-before],[data-after],[data-tapped],[data-next],[data-save],[data-del],[data-clear]');if(!b)return;const d=b.dataset;
+ if(d.p!=null)pick(d.p);
+ else if(d.go!=null)goto(+d.go);
+ else if(d.quizstart!=null){S.view='quiz';S.q='start';S.hint=null;panel()}
+ else if(d.quiz!=null){if(QUIZ[d.quiz]){S.q=d.quiz;panel()}else{S.view='core';S.hint=+d.quiz;panel();toast(`Sounds like ${W[S.hint][0].toLowerCase()}. Start there if it fits.`)}}
+ else if(d.stay!=null){S.view='check';panel()}
+ else if(d.before!=null){S.before=+d.before;S.after=null;S.tapped=false;panel()}
+ else if(d.tapped!=null){S.tapped=true;panel()}
+ else if(d.after!=null){S.after=+d.after;panel()}
+ else if(d.next){S.rounds.push({b:S.before,a:S.after});
+  if(d.next==='wheel')save('Round saved. Look again: the block may have shifted.',1);
+  else{if(d.next==='alt')S.alt++;S.before=S.after;S.after=null;S.tapped=false;panel()}}
+ else if(d.save!=null){if(S.before!=null&&S.after!=null)S.rounds.push({b:S.before,a:S.after});const n=depth();save(`Named: ${wordOf(S.i,S.j,S.k).toLowerCase()}. +${n} point${n>1?'s':''}`)}
+ else if(d.del!=null){log.splice(+d.del,1);persist();stats()}
+ else if(d.clear){if(d.clear==='ask')S.confirm=1;else{if(d.clear==='yes'){log=[];persist()}S.confirm=0}stats()}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('seg')){e.preventDefault();pick(e.target.dataset.p)}});
+document.addEventListener('input',e=>{if(e.target.id==='note')S.note=e.target.value;if(e.target.id==='task')S.task=e.target.value});
+
+function start(data){S=Object.assign({i:null,j:null,k:null,view:'core',q:'start',hint:null,note:'',task:'',confirm:0,before:null,after:null,tapped:false,rounds:[],alt:0},data||{});panel();stats()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
