@@ -1,0 +1,73 @@
+<title>Kotači otpora</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and private
+   IDEA a shelf of the wheels: each game shown as its own small wheel in its own colours
+   PICTURE seven mini wheels drawn from each game's six core hues
+   COLOUR white or deep plum-black ground; the wheels carry all colour
+   TYPE Sora display + Inter text
+   LAYOUT title and short how-it-works line, then a grid of game cards; one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15131b);--ink:light-dark(#1d1a24,#f1eef6);--soft:light-dark(#5f5a6b,#b5afc2);--line:light-dark(#e4e0ea,#2e2a38);--card:light-dark(#f6f4f9,#1f1c27)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px)}
+.lead{color:var(--soft);max-width:62ch;margin:12px 0 0;font-size:17px}
+.steps{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--soft)}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px}
+h2{font-size:22px;margin:36px 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.game{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.game:hover,.game:focus-visible{transform:translateY(-2px);border-color:var(--soft);outline:none}
+.wheel{width:84px;height:84px;border-radius:50%;position:relative;box-shadow:inset 0 0 0 3px var(--card)}
+.wheel::after{content:'';position:absolute;inset:30%;border-radius:50%;background:var(--card)}
+.game h3{font:600 18px/1.25 Sora,Inter,sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+.game p{margin:0;font-size:14.5px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.note{margin-top:32px;font-size:13.5px;color:var(--soft);max-width:72ch}
+@media(prefers-reduced-motion:reduce){.game{transition:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Kotači otpora</h1>
+  <p class="lead">Igre za imenovanje osjećaja i otpora, od širokog pojma u sredini kotača do preciznog bloka na rubu, s EFT tapkanjem uz videe Brada Yatesa i Julie Schiffman.</p>
+  <ol class="steps">
+    <li><b>1</b>Imenuj točno što osjećaš</li>
+    <li><b>2</b>Ocijeni jačinu od 0 do 10</li>
+    <li><b>3</b>Tapkaj uz video</li>
+    <li><b>4</b>Ocijeni ponovno i spremi u dnevnik</li>
+  </ol>
+
+  <h2>Na hrvatskom</h2>
+  <div class="grid" id="hr"></div>
+  <h2>Na engleskom</h2>
+  <div class="grid" id="en"></div>
+
+  <p class="note">Svaka igra ima svoj dnevnik, spremljen samo u tvom pregledniku. Kotači su pomoć za razmišljanje, a ne zamjena za stručnu pomoć. Videi su na engleskom.</p>
+</div></section>
+
+<script>
+{
+const G=[
+ ['hr','Otpor prema novcu','Zarađivanje, primanje, imanje, imovina, zasluženost, uvjerenja.','https://claude.ai/artifact/6oKyfm6xzHM1dpvxsUpFZS','novac.html',['#3fa66a','#5b8fd6','#e9a800','#e8823a','#9a74d0','#e2605a']],
+ ['hr','Otpor prema karijeri','Napredak, vidljivost, vodstvo, moć, vrijednost, uvjerenja.','https://claude.ai/artifact/WRcnBtARk5daTVcPNVtoAG','karijera.html',['#3fa66a','#5b8fd6','#e9a800','#e8823a','#9a74d0','#e2605a']],
+ ['hr','Otpor prema ljepoti','Ljepota, njega, stil, privlačnost, držanje, uvjerenja.','https://claude.ai/artifact/EiU2o8Zb5vBRHfbAsisN3T','ljepota.html',['#d9668f','#3fa6a0','#8f6fd0','#e8823a','#5b8fd6','#e2605a']],
+ ['hr','Otpor prema kompetenciji','Učenje, stručnost, pouzdanje, greške, priznanje, uvjerenja.','https://claude.ai/artifact/63ELioAPCxMoyALpS8AMkY','kompetencija.html',['#3fa66a','#5b8fd6','#9a74d0','#e8823a','#e9a800','#e2605a']],
+ ['en','Feelings Wheel','Kotač osjećaja: radost, snaga, mir, tuga, ljutnja, strah.','https://claude.ai/artifact/CKF2WGGZDYuNLemrK4FVS3','index.html',['#f2b81c','#f08a3c','#55b06e','#5b8fd6','#e2605a','#9a74d0']],
+ ['en','Procrastination Wheel','Prokrastinacija: perfekcionizam, preopterećenost, izbjegavanje, ometanje, bunt, manjak volje.','https://claude.ai/artifact/23YsV3jWYqNTMzjL5YZ8hv','procrastination.html',['#9a74d0','#5b8fd6','#3fb5a8','#f2b81c','#f0703c','#c9849a']],
+ ['en','Money Resistance Wheel','Otpor prema novcu, engleska verzija.','https://claude.ai/artifact/62rsku2YMXAEPaFDCWX1Rz','money.html',['#3fa66a','#5b8fd6','#e9a800','#e8823a','#9a74d0','#e2605a']]
+];
+const cone=c=>`conic-gradient(${c.map((h,i)=>`${h} ${i*60}deg ${(i+1)*60}deg`).join(',')})`;
+const card=g=>`<a class="game" href="${g[3]}"><span class="wheel" style="background:${cone(g[5])}"></span><span><h3>${g[1]}</h3><p>${g[2]}</p><span class="tags"><span class="tag">${g[0]==='hr'?'hrvatski':'engleski'}</span><span class="tag">${g[4]}</span></span></span></a>`;
+for(const l of ['hr','en'])document.getElementById(l).innerHTML=G.filter(g=>g[0]===l).map(card).join('');
+document.documentElement.lang='hr';
+}
+</script>
