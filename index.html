@@ -79,6 +79,15 @@ textarea{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:v
 .entry .x{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;cursor:pointer;padding:6px}
 .entry.ex{opacity:.6}
 .small{font-size:13.5px;color:var(--soft)}
+.tap{background:var(--btn);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 20px}
+.tap>b{display:block;font-size:13px;color:var(--soft);font-weight:500;margin-bottom:6px}
+.vid{display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
+.vid:hover span{text-decoration:underline;text-underline-offset:3px}
+.vid i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);position:relative}
+.vid i::after{content:'';position:absolute;left:16px;top:13px;border-left:12px solid #1d1a24;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.vid small{display:block;font-weight:400;color:var(--soft);font-size:13.5px;margin-top:2px}
+.tap p{margin:10px 0 0;font-size:13.5px;color:var(--soft)}
+.tap p a{color:var(--ink)}
 .note{margin-top:28px;font-size:13.5px;color:var(--soft);max-width:70ch}
 @media(max-width:600px){.entry{grid-template-columns:minmax(0,1fr) auto}.entry .tag{justify-self:start}.entry>div{grid-column:1/-1}.stats{gap:20px}.stat b{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.seg,.seg path,.ch{transition:none}.seg.sel path{transform:none}}
@@ -145,6 +154,20 @@ const W=[
  ["Rejected","belonging: people who want you there",[["Excluded","Kept out on purpose."],["Humiliated","Made to feel small in front of others."]]],
  ["Helpless","help, asked for out loud",[["Powerless","Nothing you do seems to matter."],["Confused","Can't make sense of what's happening."]]]]]
 ];
+const YT=id=>'https://www.youtube.com/watch?v='+id;
+const WHO={b:['Brad Yates','https://www.youtube.com/@tapwithbrad/search?query='],j:['Julie Schiffman','https://www.youtube.com/channel/UCsY_jhhhBZj8rbswizC0Ktg/search?query=']};
+// [who, video id, title, m = made for this feeling | c = closest match]
+const V={
+Joyful:['b','O_1CmdoB88o','Choose the More Joyful Thought','c'],Playful:['b','Vf0Yl5cCGbU','Happiness Beyond Belief','c'],Hopeful:['b','U9TJDd37A7k','See Yourself Successful','c'],Inspired:['b','5RR75UeAnmY','Allow Yourself to Rise','c'],Delighted:['b','mClIfiKxFwU','Experience More Bliss','c'],
+Powerful:['b','BAJdd4YzmmI','Release the Blocks to Your Courage','c'],Proud:['b','KFymkhHZ-A8','Clear Your Resistance to Feeling Good','c'],Confident:['j','TSw752i3zW0','Crush Self Doubt and Boost Your Confidence','m'],Respected:['b','XHXp7DpaNHg','Know That You Are Worthy','c'],Appreciated:['b','p7vHf3W-odo','Tapping into Self-Love','c'],Courageous:['b','BAJdd4YzmmI','Release the Blocks to Your Courage','m'],Bold:['j','3RGof8grEJM','Be Brave! Tapping for Courage and Confidence','m'],Determined:['j','saA2_XyIzGI',"Don't Give Up!",'m'],Worthwhile:['b','Iemg-UKMs9o','I Am Enough','c'],
+Peaceful:['b','oDS3aUziPGw','Feeling Safe to Receive','c'],Content:['b','LtMlc9erBkY','Living High on Lowered Expectations','c'],Relaxed:['j','dvrwWld__xU','Need a Time Out?','c'],Secure:['b','oDS3aUziPGw','Feeling Safe to Receive','m'],Safe:['b','oDS3aUziPGw','Feeling Safe to Receive','m'],Trusting:['j','bZin4wfASsU','Everything Is Working Out for Me: Tapping for Trust','m'],Thankful:['b','33EvHCkWxbY','Tapping for Gratitude','m'],Grateful:['b','33EvHCkWxbY','Tapping for Gratitude','m'],Thoughtful:['b','flnZT0xnyuc','Tapping into Your True Magnificent Self','c'],
+Sad:['b','S5l70B3BA8c','Releasing Emotional Pain','c'],Lonely:['b','XYVDi8FmceI','Feeling All Alone','m'],Isolated:['b','XYVDi8FmceI','Feeling All Alone','m'],Disappointed:['b','LtMlc9erBkY','Living High on Lowered Expectations','m'],Discouraged:['j','saA2_XyIzGI',"Don't Give Up!",'m'],Guilty:['b','gZeM4AEag3c','Clearing Guilt and Shame','m'],Remorseful:['b','Cuwy9qoKQqM','Do You Need to Feel Guilty?','m'],Ashamed:['b','l-qMjdrwPjs',"Release the Shame That's Holding You Back",'m'],Grieving:['j','goRgYHxlqy8','Moving Through Grief','m'],Heartbroken:['b','S5l70B3BA8c','Releasing Emotional Pain','c'],Empty:['b','2FAp_BdBR4A','Dealing with a Feeling of Despair','c'],
+Mad:['j','ZPCDEJzGDVs','Releasing Anger','m'],Frustrated:['b','c4bFDelhNoM','Feeling Thwarted','m'],Stuck:['b','c4bFDelhNoM','Feeling Thwarted','m'],Hurt:['b','S5l70B3BA8c','Releasing Emotional Pain','m'],Betrayed:['b','HfFwSmHam_I','Clearing Resentment','c'],Resentful:['b','HfFwSmHam_I','Clearing Resentment','m'],Critical:['b','Qh3LnQRZRvM','Releasing Blame','c'],Furious:['j','ciw7PeOvF9E','Pent Up Anger! Letting Go','m'],Enraged:['j','ciw7PeOvF9E','Pent Up Anger! Letting Go','m'],Violated:['b','mFW6ToQB-O0','Healing Trauma','c'],
+Scared:['b','heQvpti4uvo','Clearing Fear and Worry','m'],Anxious:['j','2ig6QRNUTdY','Calm Anxiety Now','m'],Worried:['b','heQvpti4uvo','Clearing Fear and Worry','m'],Overwhelmed:['j','BHoeuLFumbQ','Release Overwhelm','m'],Insecure:['j','TSw752i3zW0','Crush Self Doubt and Boost Your Confidence','m'],Inadequate:['b','47Dmy5U9jDE',"Thinking/Feeling You're Not Good Enough",'m'],Inferior:['b','3ZDoC271dDE','Clear the Nonsense About Not Being Worthy','m'],Rejected:['j','FoAgy17PFRQ','Release Rejection','m'],Humiliated:['b','1d_V3MICbsA','Being Judged','c'],Helpless:['j','F5qaeiiAa-c','Releasing Fear Around Uncertainty','c']};
+function tapCard(i,j,k){
+ const c=W[i],names=[k!=null?c[4][j][2][k][0]:null,j!=null?c[4][j][0]:null,c[0]].filter(Boolean),w=names[0];
+ const hit=names.find(n=>V[n]),v=V[hit],kind=hit===w&&v[3]==='m'?'made for this feeling':'closest match',q=encodeURIComponent(w.toLowerCase());
+ return `<div class="tap" style="--c:${c[1]}"><b>${i<3?'Tap into it':'Tap through it'}</b><a class="vid" href="${YT(v[1])}" target="_blank" rel="noopener"><i></i><span>${v[2]}<small>${WHO[v[0]][0]} on YouTube · ${kind}</small></span></a><p>Search their channels for “${w.toLowerCase()}”: <a href="${WHO.b[1]+q}" target="_blank" rel="noopener">Brad Yates</a> · <a href="${WHO.j[1]+q}" target="_blank" rel="noopener">Julie Schiffman</a>. New to tapping? <a href="${YT('JiD72cZ5mcU')}" target="_blank" rel="noopener">Intro to EFT</a></p></div>`}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cx=300,cy=300,R=[0,96,186,298];
@@ -213,7 +236,7 @@ function panel(){
   const def=t?t[1]:s?`A ${c[0].toLowerCase()} feeling. Closer words: ${s[2].map(x=>x[0]).join(', ')}.`:`The broad family. Closer words: ${c[4].map(x=>x[0]).join(', ')}.`;
   const need=s?`This feeling often asks for ${s[1]}.`:c[3];
   h=`${crumbs()}<p class="sub" style="margin-bottom:6px">Does this fit?</p><div class="word">${w}</div><div class="swatch" style="--c:${c[1]}"></div><p class="def">${def}</p>
-  <div class="ask" style="--c:${c[1]}"><b>What it may be telling you</b>${need}</div>
+  <div class="ask" style="--c:${c[1]}"><b>What it may be telling you</b>${need}</div>${tapCard(S.i,S.j,S.k)}
   <label class="q">How strong is it?</label><div class="dots" style="--c:${c[1]}">${[1,2,3,4,5].map(n=>`<button data-int="${n}" class="${S.inten===n?'on':''}" aria-label="Intensity ${n} of 5">${n}</button>`).join('')}</div>
   <label class="q" for="note">What happened? (optional)</label><textarea id="note" placeholder="A sentence is plenty">${esc(S.note||'')}</textarea>
   <div class="row"><button class="go" data-save>Name it and put it away</button><span class="small">+${depth()} point${depth()>1?'s':''} for naming at ring ${depth()}</span></div>`}
