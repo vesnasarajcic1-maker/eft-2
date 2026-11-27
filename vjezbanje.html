@@ -1,0 +1,310 @@
+<title>Kotač vježbanja s mačkama</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, gentle and private
+   IDEA the feelings wheel turned into a workout picker: from the broad area of resistance out to the exact block
+   PICTURE the full three-ring wheel, lit along the path you choose
+   COLOUR white or deep plum-black ground; the wheel's six hues do all the colour work
+   TYPE Sora display + Inter text
+   LAYOUT laptop: wheel left, guided step card right; phone: title, wheel, card, then collection and journal */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15131b);--ink:light-dark(#1d1a24,#f1eef6);--soft:light-dark(#5f5a6b,#b5afc2);--line:light-dark(#e4e0ea,#2e2a38);--card:light-dark(#f6f4f9,#1f1c27);--btn:light-dark(#ffffff,#272330)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.word{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,32px)}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:24px}
+.head p{margin:8px 0 0;color:var(--soft);max-width:56ch}
+.stats{display:flex;gap:28px}
+.stat b{display:block;font:700 28px/1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--soft)}
+.first{display:grid;gap:clamp(20px,3vw,48px);align-items:start}
+@media(min-width:900px){.first{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.wheelbox{width:100%;max-width:640px;margin:0 auto;aspect-ratio:1}
+.wheelbox svg{width:100%;height:100%;display:block;overflow:visible}
+.seg{cursor:pointer;transition:opacity .35s}
+.seg path{stroke:var(--bg);stroke-width:2;transition:transform .35s;transform-origin:300px 300px}
+.seg text{fill:#1d1a24;pointer-events:none;font-family:Inter,sans-serif}
+.seg.dim{opacity:.18}
+.seg.sel path{transform:scale(1.025)}
+.seg:hover path,.seg:focus-visible path{filter:brightness(1.07)}
+.seg:focus{outline:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,32px)}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--soft);margin-bottom:14px;min-height:22px}
+.crumbs button{border:0;background:none;color:inherit;font:inherit;padding:2px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.prompt{font:600 22px/1.25 Sora,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:0 0 18px;font-size:15px}
+.choices{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.ch{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;min-height:56px;transition:transform .15s,border-color .15s}
+.ch:hover,.ch:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+.ch:active{transform:translateY(1px)}
+.ch i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:5px}
+.ch b{display:block;font-weight:600}
+.ch small{display:block;color:var(--soft);font-size:13.5px;line-height:1.4}
+.ch.wide{grid-column:1/-1}
+.link{border:0;background:none;color:var(--ink);font:500 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0;margin-top:8px}
+.word{font-size:clamp(40px,5vw,56px);color:var(--ink)}
+.swatch{height:8px;border-radius:4px;background:var(--c);width:72px;margin:14px 0 16px}
+.def{font-size:18px;margin:0 0 16px}
+.ask{border-left:4px solid var(--c);padding:4px 0 4px 14px;margin:0 0 20px}
+.ask b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+label.q{display:block;font-weight:600;font-size:15px;margin:0 0 8px}
+.dots{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.dots button{width:44px;height:44px;border-radius:50%;border:2px solid var(--c);background:var(--btn);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.dots button.on{background:var(--c);color:#1d1a24}
+input.task,textarea{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:84px;resize:vertical;margin-bottom:16px}
+.go{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 16px Inter,sans-serif;padding:14px 22px;cursor:pointer;min-height:48px}
+.go:hover{opacity:.9}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:5;max-width:calc(100vw - 32px)}
+.alt{background:var(--card);border-top:1px solid var(--line)}
+.coll{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin-top:20px}
+.col h3{font-size:17px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.col h3 i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13.5px;padding:4px 10px;border-radius:999px;border:1.5px dashed var(--line);color:var(--soft)}
+.chip.got{border:1.5px solid var(--c);background:var(--c);color:#1d1a24;font-weight:500}
+.jhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.entries{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.entry .tag{font:600 15px Inter,sans-serif;padding:6px 12px;border-radius:10px;background:var(--c);color:#1d1a24;white-space:nowrap}
+.entry .meta{font-size:13.5px;color:var(--soft)}
+.entry p{margin:4px 0 0;overflow-wrap:anywhere}
+.entry .x{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;cursor:pointer;padding:6px}
+.entry.ex{opacity:.6}
+.small{font-size:13.5px;color:var(--soft)}
+.tap{background:var(--btn);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 20px}
+.tap>b{display:block;font-size:13px;color:var(--soft);font-weight:500;margin-bottom:6px}
+.vid{display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
+.vid:hover span{text-decoration:underline;text-underline-offset:3px}
+.vid i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);position:relative}
+.vid i::after{content:'';position:absolute;left:16px;top:13px;border-left:12px solid #1d1a24;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.vid small{display:block;font-weight:400;color:var(--soft);font-size:13.5px;margin-top:2px}
+.tap p{margin:10px 0 0;font-size:13.5px;color:var(--soft)}
+.tap p a{color:var(--ink)}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-bottom:6px}
+.scale button{height:42px;border-radius:10px;border:2px solid var(--c);background:var(--btn);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;padding:0}
+.scale button.on{background:var(--c);color:#1d1a24}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:18px}
+.go.ghost{background:none;color:var(--ink);border:2px solid var(--ink);margin-bottom:20px}
+.res{border-radius:14px;padding:14px 16px;margin:0 0 14px;background:color-mix(in srgb,var(--c) 22%,var(--btn))}
+.res b{display:block;font-size:17px}
+.rounds{font-size:13.5px;color:var(--soft);margin:0 0 10px}
+.note{margin-top:28px;font-size:13.5px;color:var(--soft);max-width:70ch}
+@media(max-width:600px){.entry{grid-template-columns:minmax(0,1fr) auto}.entry .tag{justify-self:start}.entry>div{grid-column:1/-1}.stats{gap:20px}.stat b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.seg,.seg path,.ch{transition:none}.seg.sel path{transform:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Kotač vježbanja s mačkama</h1>
+      <p>Izaberi vježbanje prema onome što ti danas treba, od šireg izbora u sredini do preciznog na rubu, i vježbaj uz 3D mačke trenerice s kanala UNREAL CG CAT.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="first">
+    <div class="wheelbox"><svg id="wheel" viewBox="0 0 600 600" role="group" aria-label="Kotač vježbanja"></svg></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Isprobani izbori</h2>
+  <p class="small" id="collsum"></p>
+  <div class="coll" id="coll"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="jhead"><h2>Dnevnik</h2><div id="clear"></div></div>
+  <ul class="entries" id="entries"></ul>
+  <p class="note">Unosi ostaju samo u ovom pregledniku. Ako imaš zdravstvenih tegoba, u trudnoći ili nakon duže pauze, posavjetuj se s liječnikom prije vježbanja. Pij vodu i stani ako nešto boli. Videi su s kanala UNREAL CG CAT; naslovi su prevedeni s japanskog.</p>
+</div></section>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const W=[
+["Nježno","#55b06e","„Danas samo malo.“","Krenuti polako i dalje znači krenuti. Pet minuta je dovoljno.",[
+ ["Početnik","izabrati najlakšu verziju i ne žuriti",[["Prvi put","Tek počinješ vježbati."],["Povratak","Vraćaš se nakon duže pauze."]]],
+ ["Umor","polagane pokrete koji bude, a ne iscrpljuju",[["Pospanost","Tijelo je tromo i sporo."],["Iscrpljenost","Dan je bio težak."]]],
+ ["Ukočenost","zagrijati tijelo prije svega ostalog",[["Sjedenje","Cijeli dan sjediš."],["Hladnoća","Tijelo je hladno i ukočeno."]]],
+ ["Oprez","manje skokova i slušati svoje tijelo",[["Zglobovi","Želiš pokrete bez puno skakanja."],["Blaži tempo","Treba ti mirniji ritam."]]]]],
+["Raspoloženje","#f2b81c","„Treba mi malo veselja.“","Pusti glazbu i pokreni se: raspoloženje često prati tijelo.",[
+ ["Tuga","nekoliko minuta pokreta uz veselu glazbu",[["Bezvoljnost","Ništa ti se ne da."],["Sivilo","Dan je siv i težak."]]],
+ ["Stres","istresti napetost iz ramena i nogu",[["Napetost","Tijelo je puno napetosti."],["Briga","Misli se vrte u krug."]]],
+ ["Dosada","nešto novo i razigrano",[["Monotonija","Sve je isto, treba ti nešto novo."],["Igra","Želiš se jednostavno zabaviti."]]],
+ ["Slavlje","pojačati dobar osjećaj koji već imaš",[["Blagdan","Prigodno raspoloženje, npr. Noć vještica."],["Dobar dan","Već ti je dobro i želiš još."]]]]],
+["Znoj","#e8823a","„Želim se dobro oznojiti.“","Popij vode, osiguraj prostor oko sebe i daj sve od sebe.",[
+ ["Kalorije","duži trening bez stajanja",[["Mršavljenje","Cilj ti je potrošiti više energije."],["Metabolizam","Želiš ubrzati tijelo."]]],
+ ["Skokovi","puno skokova, uz čvrstu podlogu i obuću",[["Kardio","Želiš ubrzati srce."],["Skakanje","Želiš puno skokova."]]],
+ ["Izdržljivost","ostati u pokretu deset minuta",[["Dugo","Imaš vremena za duži trening."],["Kondicija","Želiš graditi kondiciju."]]],
+ ["Izazov","brži ritam i nova mačka trenerica",[["Tempo","Želiš brz, nabrijan ritam."],["Novi trener","Želiš probati novu mačku trenericu."]]]]],
+["Kratko","#5b8fd6","„Nemam vremena.“","Četiri minute su bolje od nula minuta.",[
+ ["Pauza","četiri minute daleko od stola",[["Posao","Kratka pauza usred posla."],["Ekrani","Odmor od knjiga i ekrana."]]],
+ ["Jutro","brzo pokretanje cijelog tijela",[["Buđenje","Želiš se razbuditi."],["Prije posla","Brzo pokretanje dana."]]],
+ ["Intenzivno","kratko, ali punom snagom",[["Sve mišiće","Želiš pokrenuti cijelo tijelo u malo vremena."],["Brzina","Brzo i intenzivno."]]],
+ ["Raspored","jedan kratki video ugurati između obaveza",[["Užurbanost","Dan je pretrpan obavezama."],["Pet minuta","Imaš točno pet minuta."]]]]],
+["Ritam","#9a74d0","„Treba mi struktura.“","Prati mačku: ona broji umjesto tebe.",[
+ ["Intervali","rad i odmor u jasnim blokovima",[["Odmori","Želiš kratke pauze između vježbi."],["20/10","20 sekundi rada, 10 sekundi odmora."]]],
+ ["Koraci","naučiti korake polako, pa ih ponoviti",[["Ponavljanje","Želiš polako naučiti korake."],["Praćenje","Lakše ti je kad netko pokazuje."]]],
+ ["Ples","pustiti glazbu da vodi pokret",[["Koreografija","Voliš plesne kombinacije."],["Glazba","Glazba te nosi."]]],
+ ["Navika","isto vrijeme, isti video, svaki dan",[["Svaki dan","Gradiš svakodnevnu naviku."],["Serija","Želiš redom proći više videa."]]]]],
+["Otpor","#e2605a","„Ne da mi se.“","Ne moraš htjeti. Samo pritisni play i prati prvu minutu.",[
+ ["Volja","najkraći video i dogovor za samo jednu minutu",[["Nemam volje","Znaš da bi trebalo, ali ne ide."],["Odgađanje","Stalno pomičeš za kasnije."]]],
+ ["Sram","vježbati sam, bez publike, i smijati se sebi",[["Nespretnost","Osjećaš se nespretno dok plešeš."],["Promatranje","Neugodno ti je da te netko vidi."]]],
+ ["Obaveza","vježbanje kao igra, a ne kao kazna",[["Moranje","Vježbanje ti djeluje kao kazna."],["Dosadno","Klasično vježbanje ti je dosadno."]]],
+ ["Tijelo","blagi početak koji tijelu ne prijeti",[["Težina","Tijelo ti se čini preteškim za pokret."],["Zadihanost","Bojiš se da ćeš se brzo zadihati."]]]]]
+];
+const YT=id=>'https://www.youtube.com/watch?v='+id;
+const CH='https://www.youtube.com/@unreal_cg_cat/videos';
+const WHO={c:['UNREAL CG CAT',CH]};
+// [who, video id, title (translated), m = good fit | c = closest]
+const V={"Nježno": ["c", "pwICx8HomW0", "5 minuta polaganog vježbanja cijelog tijela", "c"], "Početnik": ["c", "hdIlGZ4d1oI", "Krenimo s mačkom: ples za početnike", "c"], "Prvi put": ["c", "hdIlGZ4d1oI", "Krenimo s mačkom: ples za početnike", "m"], "Povratak": ["c", "hdIlGZ4d1oI", "Krenimo s mačkom: ples za početnike", "m"], "Umor": ["c", "pwICx8HomW0", "5 minuta polaganog vježbanja cijelog tijela", "c"], "Pospanost": ["c", "pwICx8HomW0", "5 minuta polaganog vježbanja cijelog tijela", "m"], "Iscrpljenost": ["c", "pwICx8HomW0", "5 minuta polaganog vježbanja cijelog tijela", "m"], "Ukočenost": ["c", "pwICx8HomW0", "5 minuta polaganog vježbanja cijelog tijela", "c"], "Sjedenje": ["c", "pwICx8HomW0", "5 minuta polaganog vježbanja cijelog tijela", "m"], "Hladnoća": ["c", "pwICx8HomW0", "5 minuta polaganog vježbanja cijelog tijela", "m"], "Oprez": ["c", "Q5zHEoNAE0E", "Plešimo veselo: 6 minuta kardija", "c"], "Zglobovi": ["c", "pwICx8HomW0", "5 minuta polaganog vježbanja cijelog tijela", "c"], "Blaži tempo": ["c", "Q5zHEoNAE0E", "Plešimo veselo: 6 minuta kardija", "c"], "Raspoloženje": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "c"], "Tuga": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "c"], "Bezvoljnost": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "m"], "Sivilo": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "m"], "Stres": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "c"], "Napetost": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "m"], "Briga": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "c"], "Dosada": ["c", "Q5zHEoNAE0E", "Plešimo veselo: 6 minuta kardija", "c"], "Monotonija": ["c", "68ljDe59_pM", "Nova mačka trenerica: 5 minuta poletnog plesa", "m"], "Igra": ["c", "Q5zHEoNAE0E", "Plešimo veselo: 6 minuta kardija", "m"], "Slavlje": ["c", "IMsM75KzEFg", "Sretna Noć vještica: 8 minuta znojnog plesa", "c"], "Blagdan": ["c", "IMsM75KzEFg", "Sretna Noć vještica: 8 minuta znojnog plesa", "m"], "Dobar dan": ["c", "68ljDe59_pM", "Nova mačka trenerica: 5 minuta poletnog plesa", "c"], "Znoj": ["c", "mhNhPE1KkyU", "10 minuta plesnog kardija za mršavljenje", "c"], "Kalorije": ["c", "mhNhPE1KkyU", "10 minuta plesnog kardija za mršavljenje", "c"], "Mršavljenje": ["c", "mhNhPE1KkyU", "10 minuta plesnog kardija za mršavljenje", "m"], "Metabolizam": ["c", "mhNhPE1KkyU", "10 minuta plesnog kardija za mršavljenje", "m"], "Skokovi": ["c", "IMsM75KzEFg", "Sretna Noć vještica: 8 minuta znojnog plesa", "c"], "Kardio": ["c", "IMsM75KzEFg", "Sretna Noć vještica: 8 minuta znojnog plesa", "m"], "Skakanje": ["c", "IMsM75KzEFg", "Sretna Noć vještica: 8 minuta znojnog plesa", "m"], "Izdržljivost": ["c", "mhNhPE1KkyU", "10 minuta plesnog kardija za mršavljenje", "c"], "Dugo": ["c", "mhNhPE1KkyU", "10 minuta plesnog kardija za mršavljenje", "m"], "Kondicija": ["c", "mhNhPE1KkyU", "10 minuta plesnog kardija za mršavljenje", "c"], "Izazov": ["c", "68ljDe59_pM", "Nova mačka trenerica: 5 minuta poletnog plesa", "c"], "Tempo": ["c", "68ljDe59_pM", "Nova mačka trenerica: 5 minuta poletnog plesa", "m"], "Novi trener": ["c", "68ljDe59_pM", "Nova mačka trenerica: 5 minuta poletnog plesa", "m"], "Kratko": ["c", "nBf5_wzh668", "Za cijelo tijelo: 4 minute kardija", "c"], "Pauza": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "c"], "Posao": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "m"], "Ekrani": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "m"], "Jutro": ["c", "nBf5_wzh668", "Za cijelo tijelo: 4 minute kardija", "c"], "Buđenje": ["c", "nBf5_wzh668", "Za cijelo tijelo: 4 minute kardija", "m"], "Prije posla": ["c", "nBf5_wzh668", "Za cijelo tijelo: 4 minute kardija", "m"], "Intenzivno": ["c", "nBf5_wzh668", "Za cijelo tijelo: 4 minute kardija", "c"], "Sve mišiće": ["c", "nBf5_wzh668", "Za cijelo tijelo: 4 minute kardija", "m"], "Brzina": ["c", "nBf5_wzh668", "Za cijelo tijelo: 4 minute kardija", "m"], "Raspored": ["c", "68ljDe59_pM", "Nova mačka trenerica: 5 minuta poletnog plesa", "c"], "Užurbanost": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "c"], "Pet minuta": ["c", "68ljDe59_pM", "Nova mačka trenerica: 5 minuta poletnog plesa", "m"], "Ritam": ["c", "t_t4RwwA8yw", "20 s rada, 10 s odmora: 10 minuta plesa", "c"], "Intervali": ["c", "t_t4RwwA8yw", "20 s rada, 10 s odmora: 10 minuta plesa", "c"], "Odmori": ["c", "t_t4RwwA8yw", "20 s rada, 10 s odmora: 10 minuta plesa", "m"], "20/10": ["c", "t_t4RwwA8yw", "20 s rada, 10 s odmora: 10 minuta plesa", "m"], "Koraci": ["c", "hdIlGZ4d1oI", "Krenimo s mačkom: ples za početnike", "c"], "Ponavljanje": ["c", "hdIlGZ4d1oI", "Krenimo s mačkom: ples za početnike", "c"], "Praćenje": ["c", "t_t4RwwA8yw", "20 s rada, 10 s odmora: 10 minuta plesa", "c"], "Ples": ["c", "Q5zHEoNAE0E", "Plešimo veselo: 6 minuta kardija", "c"], "Koreografija": ["c", "Q5zHEoNAE0E", "Plešimo veselo: 6 minuta kardija", "m"], "Glazba": ["c", "Q5zHEoNAE0E", "Plešimo veselo: 6 minuta kardija", "m"], "Navika": ["c", "hdIlGZ4d1oI", "Krenimo s mačkom: ples za početnike", "c"], "Svaki dan": ["c", "hdIlGZ4d1oI", "Krenimo s mačkom: ples za početnike", "c"], "Serija": ["c", "mhNhPE1KkyU", "10 minuta plesnog kardija za mršavljenje", "c"], "Otpor": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "c"], "Volja": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "c"], "Nemam volje": ["c", "8vy6pUOkvHU", "Za osvježenje: 4 minute plesnog kardija", "c"], "Odgađanje": ["c", "nBf5_wzh668", "Za cijelo tijelo: 4 minute kardija", "c"], "Sram": ["c", "hdIlGZ4d1oI", "Krenimo s mačkom: ples za početnike", "c"], "Nespretnost": ["c", "hdIlGZ4d1oI", "Krenimo s mačkom: ples za početnike", "c"], "Promatranje": ["c", "hdIlGZ4d1oI", "Krenimo s mačkom: ples za početnike", "c"], "Obaveza": ["c", "Q5zHEoNAE0E", "Plešimo veselo: 6 minuta kardija", "c"], "Moranje": ["c", "Q5zHEoNAE0E", "Plešimo veselo: 6 minuta kardija", "m"], "Dosadno": ["c", "Q5zHEoNAE0E", "Plešimo veselo: 6 minuta kardija", "m"], "Tijelo": ["c", "pwICx8HomW0", "5 minuta polaganog vježbanja cijelog tijela", "c"], "Težina": ["c", "pwICx8HomW0", "5 minuta polaganog vježbanja cijelog tijela", "c"], "Zadihanost": ["c", "pwICx8HomW0", "5 minuta polaganog vježbanja cijelog tijela", "c"]};
+function vidFor(i,j,k){
+ const c=W[i],names=[k!=null?c[4][j][2][k][0]:null,j!=null?c[4][j][0]:null,c[0]].filter(Boolean),w=names[0],hit=names.find(n=>V[n]),first=V[hit];
+ const fam=[c[0],...c[4].flatMap(s=>[s[0],...s[2].map(t=>t[0])])].map(n=>V[n]).filter(Boolean);
+ const pool=[first,...fam].filter((v,n,a)=>a.findIndex(x=>x[1]===v[1])===n),m=S.alt%pool.length,v=pool[m];
+ return {w,v,kind:m?'drugi video':hit===w&&v[3]==='m'?'odgovara ovom izboru':'najbliže'}}
+function tapCard(i,j,k){
+ const c=W[i],{w,v,kind}=vidFor(i,j,k);
+ return `<div class="tap" style="--c:${c[1]}"><b>Vježbaj uz mačku</b><a class="vid" href="${YT(v[1])}" target="_blank" rel="noopener"><i></i><span>${v[2]}<small>${WHO[v[0]][0]} na YouTubeu · naslov preveden s japanskog · ${kind}</small></span></a><p>Više videa: <a href="${CH}" target="_blank" rel="noopener">kanal UNREAL CG CAT</a>. Pij vodu i odmori kad ti treba.</p></div>`}
+const bod=n=>{n=Math.abs(n);const t=n%10,h=n%100;return t===1&&h!==11?'bod':t>=2&&t<=4&&(h<12||h>14)?'boda':'bodova'};
+const krug=n=>{const t=n%10,h=n%100;return t===1&&h!==11?'krug':t>=2&&t<=4&&(h<12||h>14)?'kruga':'krugova'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cx=300,cy=300,R=[0,96,186,298];
+const pt=(r,a)=>{a=a*Math.PI/180;return[(cx+r*Math.sin(a)).toFixed(2),(cy-r*Math.cos(a)).toFixed(2)]};
+const arc=(r1,r2,a0,a1)=>{const L=a1-a0>180?1:0,p1=pt(r2,a0),p2=pt(r2,a1);
+ return r1?`M${p1}A${r2} ${r2} 0 ${L} 1 ${p2}L${pt(r1,a1)}A${r1} ${r1} 0 ${L} 0 ${pt(r1,a0)}Z`:`M${cx},${cy}L${p1}A${r2} ${r2} 0 ${L} 1 ${p2}Z`};
+const tint=(h,p)=>`color-mix(in srgb,${h} ${p}%,#fff)`;
+function label(t,r,m,size,wt){
+ const f=m>180,rot=f?m+90:m-90,x=f?cx-r:cx+r;
+ return `<text x="${x}" y="${cy}" transform="rotate(${rot} ${cx} ${cy})" text-anchor="middle" dominant-baseline="central" font-size="${size}" font-weight="${wt}">${t}</text>`}
+function seg(key,name,d,fill,lab){return `<g class="seg" data-p="${key}" tabindex="0" role="button" aria-label="${name}"><path d="${d}" fill="${fill}"/>${lab}</g>`}
+let svg='';
+W.forEach((c,i)=>{const a=i*60;
+ svg+=seg(i,c[0],arc(R[0],R[1],a,a+60),tint(c[1],88),label(c[0],50,a+30,c[0].length>9?12.5:13.5,700));
+ c[4].forEach((s,j)=>{const b=a+j*15;
+  svg+=seg(`${i}-${j}`,s[0],arc(R[1],R[2],b,b+15),tint(c[1],58),label(s[0],(R[1]+R[2])/2,b+7.5,s[0].length>9?11.5:13,600));
+  s[2].forEach((t,k)=>{const e=b+k*7.5;
+   svg+=seg(`${i}-${j}-${k}`,t[0],arc(R[2],R[3],e,e+7.5),tint(c[1],32),label(t[0],(R[2]+R[3])/2+4,e+3.75,t[0].length>10?12:13,500))})})});
+$('wheel').innerHTML=svg;
+
+let S,log=[];
+try{log=JSON.parse(localStorage.getItem('vw-hr-log')||'[]')}catch(e){log=[]}
+const persist=()=>{try{localStorage.setItem('vw-hr-log',JSON.stringify(log))}catch(e){}};
+const depth=()=>S.k!=null?3:S.j!=null?2:S.i!=null?1:0;
+const wordOf=(i,j,k)=>k!=null?W[i][4][j][2][k][0]:j!=null?W[i][4][j][0]:W[i][0];
+
+function paintWheel(){
+ const d=depth(),open=S.view==='check'?-1:d;
+ document.querySelectorAll('.seg').forEach(g=>{
+  const p=g.dataset.p.split('-').map(Number),onPath=p.every((v,n)=>[S.i,S.j,S.k][n]===v);
+  let cls='';
+  if(d>0){if(onPath)cls='sel';else{const parent=p.slice(0,-1),next=p.length===open+1&&parent.every((v,n)=>[S.i,S.j,S.k][n]===v);cls=next?'':'dim'}}
+  else if(S.hint!=null&&p[0]!==S.hint)cls='dim';
+  g.setAttribute('class','seg '+cls)})}
+
+function crumbs(){
+ const parts=[`<button data-go="0">Početak</button>`];
+ if(S.i!=null)parts.push(`<button data-go="1">${W[S.i][0]}</button>`);
+ if(S.j!=null)parts.push(`<button data-go="2">${W[S.i][4][S.j][0]}</button>`);
+ if(S.k!=null)parts.push(`<span>${wordOf(S.i,S.j,S.k)}</span>`);
+ return `<div class="crumbs">${parts.join(' › ')}</div>`}
+const ch=(c,attr,b,sm,wide)=>`<button class="ch${wide?' wide':''}" style="--c:${c}" ${attr}><i></i><span><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span></button>`;
+
+const QUIZ={
+ start:["Kako se tijelo danas osjeća?",[["Umorno ili ukočeno",0],["Dobro, ali raspoloženje je slabo",1],["Puno energije","en"],["Ne da mi se ništa",5]]],
+ en:["Što ti više paše?",[["Dobro se oznojiti",2],["Nešto kratko i brzo",3],["Struktura s odmorima",4]]]};
+
+const scale=(nm,val,col)=>`<div class="scale" style="--c:${col}">${[...Array(11).keys()].map(n=>`<button data-${nm}="${n}" class="${val===n?'on':''}" aria-label="${n} od 10">${n}</button>`).join('')}</div><div class="ends"><span>0 tromo i teško</span><span>10 puno energije</span></div>`;
+function tapFlow(c){
+ const r=S.rounds,neg=true;
+ let h=r.length?`<p class="rounds">${r.map((x,m)=>`Krug ${m+1}: ${x.b} → ${x.a}`).join(' · ')}</p>`:'';
+ h+=`<label class="q">${r.length?`Krug ${r.length+1}: koliko energije imaš prije vježbanja?`:'Prije vježbanja: koliko energije osjećaš u tijelu?'}</label>${scale('before',S.before,c[1])}`;
+ if(S.before==null)return h;
+ h+=tapCard(S.i,S.j,S.k);
+ if(!S.tapped)return h+`<button class="go ghost" data-tapped>Odvježbano</button>`;
+ h+=`<label class="q">Nakon vježbanja: koliko energije imaš sada?</label>${scale('after',S.after,c[1])}`;
+ if(S.after==null)return h;
+ const d=S.after-(r.length?r[0].b:S.before),tot=r.length?` ${r[0].b} → ${S.after} kroz ${r.length+1} ${krug(r.length+1)}.`:'';
+ const moved=(d>0?`Energija je porasla za ${d} ${bod(d)}`:d===0?'Još nema promjene':`Energija je pala za ${-d} ${bod(d)}`)+(r.length?' ukupno.':'.');
+ if(!neg)return h+`<div class="res" style="--c:${c[1]}"><b>${S.before} → ${S.after}</b>A pleasant feeling, so there's nothing to bring down. Save it below.${tot}</div>`;
+ if(d>=3||S.after>=9)return h+`<div class="res" style="--c:${c[1]}"><b>${moved}</b>Tijelo se probudilo.${tot} Spremi u dnevnik i popij vode.</div>`;
+ return h+`<div class="res" style="--c:${c[1]}"><b>${moved}</b>Manje od 3 boda više.${tot} Izaberi sljedeći korak:</div><div class="choices" style="margin-bottom:20px">${ch(c[1],'data-next="again"','Još jedan krug','Isti video još jednom.')}${ch(c[1],'data-next="alt"','Probaj drugi video','Druga mačka, drugi ritam.')}${ch(c[1],'data-next="wheel"','Izaberi ponovno','Možda ti treba nešto drugo. Ovaj krug se prvo sprema.',1)}</div>`}
+
+function panel(){
+ const c=S.i!=null?W[S.i]:null;let h='';
+ if(S.view==='quiz'){
+  const q=QUIZ[S.q];
+  h=`<div class="crumbs"><button data-go="0">Natrag na kotač</button></div><p class="prompt">${q[0]}</p><p class="sub">Slijedi prvi osjećaj.</p><div class="choices">${q[1].map(o=>ch('var(--soft)',`data-quiz="${o[1]}"`,o[0])).join('')}</div>`}
+ else if(S.view==='core'){
+  h=`${crumbs()}<label class="q" for="task">Koliko vremena imaš i gdje vježbaš?</label><input id="task" class="task" placeholder="npr. 10 minuta, dnevna soba" value="${esc(S.task||'')}" autocomplete="off">
+  <p class="prompt">Što ti danas treba?</p><p class="sub">Izaberi najbliže. Glas u tvojoj glavi dobar je trag.</p><div class="choices">${W.map((c,i)=>ch(c[1],`data-p="${i}"`,c[0]+(S.hint===i?' · prijedlog':''),c[2])).join('')}</div><button class="link" data-quizstart>Ne znaš odakle krenuti? Odgovori na tri pitanja</button>`}
+ else if(S.view==='sec'){
+  h=`${crumbs()}<p class="prompt">Što stoji iza toga?</p><p class="sub">Približi se za jedan prsten.</p><div class="choices">${c[4].map((s,j)=>ch(c[1],`data-p="${S.i}-${j}"`,s[0],s[2].map(t=>t[0]).join(', '))).join('')}${ch(c[1],'data-stay="1"',`Samo ${c[0].toLowerCase()}`,'Ništa od ovoga. Ostani na širem izboru.',1)}</div>`}
+ else if(S.view==='ter'){
+  const s=c[4][S.j];
+  h=`${crumbs()}<p class="prompt">Preciznije?</p><p class="sub">Vanjski prsten. Što od ovoga sada najviše zvuči kao ti?</p><div class="choices">${s[2].map((t,k)=>ch(c[1],`data-p="${S.i}-${S.j}-${k}"`,t[0],t[1])).join('')}${ch(c[1],'data-stay="2"',`Ostani na: ${s[0].toLowerCase()}`,'Ni jedno nije baš to.',1)}</div>`}
+ else{
+  const s=S.j!=null?c[4][S.j]:null,t=S.k!=null?s[2][S.k]:null,w=wordOf(S.i,S.j,S.k);
+  const def=t?t[1]:s?`Područje: ${c[0].toLowerCase()}. Precizniji izbori: ${s[2].map(x=>x[0]).join(', ')}.`:`Šire područje. Preciznije: ${c[4].map(x=>x[0]).join(', ')}.`;
+  const need=s?`${s[1][0].toUpperCase()+s[1].slice(1)}.`:c[3];
+  h=`${crumbs()}<p class="sub" style="margin-bottom:6px">${S.task?`Situacija: ${esc(S.task)} · `:''}Odgovara li ovo?</p><div class="word">${w}</div><div class="swatch" style="--c:${c[1]}"></div><p class="def">${def}</p>
+  <div class="ask" style="--c:${c[1]}"><b>Savjet</b>${need}</div>${tapFlow(c)}
+  <label class="q" for="note">Što se dogodilo? (neobavezno)</label><textarea id="note" placeholder="Dovoljna je jedna rečenica">${esc(S.note||'')}</textarea>
+  <div class="row"><button class="go" data-save>Spremi u dnevnik</button><span class="small">+${depth()} ${bod(depth())} za izbor u ${depth()}. prstenu</span></div>`}
+ $('panel').innerHTML=h;paintWheel()}
+
+function stats(){
+ const words=new Set(log.filter(e=>e.k!=null).map(e=>`${e.i}-${e.j}-${e.k}`)),pts=log.reduce((a,e)=>a+(e.k!=null?3:e.j!=null?2:1),0);
+ const prec=log.length?Math.round(100*log.filter(e=>e.k!=null).length/log.length):0;
+ $('stats').innerHTML=[[words.size+'/48','isprobanih izbora'],[pts,'bodova'],[prec+'%','izabrano u vanjskom prstenu']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+ $('collsum').textContent=words.size?`Isprobano ${words.size} od 48 izbora. Ispunjeni pokazuju što ti najčešće treba.`:`Svaki izbor iz vanjskog prstena koji isprobaš ovdje se ispuni. Čeka ih svih 48.`;
+ $('coll').innerHTML=W.map((c,i)=>`<div class="col" style="--c:${c[1]}"><h3><i></i>${c[0]}</h3><div class="chips">${c[4].flatMap((s,j)=>s[2].map((t,k)=>`<span class="chip${words.has(`${i}-${j}-${k}`)?' got':''}" title="${esc(t[1])}">${t[0]}</span>`)).join('')}</div></div>`).join('');
+ const fmt=t=>new Date(t).toLocaleString('hr-HR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ const row=(e,n,ex)=>{const c=W[e.i],path=[c[0],e.j!=null?c[4][e.j][0]:null].filter(Boolean).join(' › ');
+  return `<li class="entry${ex?' ex':''}" style="--c:${tint(c[1],60)}"><span class="tag">${wordOf(e.i,e.j,e.k)}</span><div><span class="meta">${ex?'Primjer · ':''}${fmt(e.t)} · ${esc(path)} · ${e.b!=null?`energija ${e.b}${e.a!=null?` → ${e.a}`:''}/10${e.r>1?` kroz ${e.r} ${krug(e.r)}`:''}`:e.inten?`intensity ${e.inten}/5`:'bez ocjene'}</span>${e.task?`<p><b>${esc(e.task)}</b></p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}</div>${ex?'<span></span>':`<button class="x" data-del="${n}" aria-label="Obriši unos">Obriši</button>`}</li>`};
+ $('entries').innerHTML=log.length?log.map((e,n)=>[e,n]).reverse().map(([e,n])=>row(e,n)).join(''):row({i:3,j:0,k:0,b:3,a:7,r:1,t:Date.now()-864e5,task:'Pauza od posla, 4 minute',note:'Mačka me nasmijala, ramena opuštenija.'},0,1);
+ $('clear').innerHTML=!log.length?'':S.confirm?`<span class="small">Obrisati sve unose (${log.length})?</span> <button class="link" data-clear="yes">Da, obriši</button> <button class="link" data-clear="no">Odustani</button>`:`<button class="link" data-clear="ask">Obriši dnevnik</button>`}
+
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
+const reset=()=>Object.assign(S,{before:null,after:null,tapped:false,rounds:[],alt:0});
+function save(msg,keep){const r=S.rounds,b=r.length?r[0].b:S.before,a=r.length?r[r.length-1].a:null;
+ log.push({t:Date.now(),i:S.i,j:S.j,k:S.k,b,a,r:r.length,task:(S.task||'').trim().slice(0,120),note:(S.note||'').trim().slice(0,600)});persist();toast(msg);S.note='';if(!keep)S.task='';goto(0);stats()}
+function pick(key){reset();const p=String(key).split('-').map(Number);S.i=p[0];S.j=p[1]??null;S.k=p[2]??null;S.hint=null;S.view=['core','sec','ter','check'][p.length];panel()}
+function goto(n){reset();if(n===0){S.i=S.j=S.k=null;S.view='core'}else if(n===1){S.j=S.k=null;S.view='sec'}else{S.k=null;S.view='ter'}panel()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-p],[data-go],[data-quiz],[data-quizstart],[data-stay],[data-before],[data-after],[data-tapped],[data-next],[data-save],[data-del],[data-clear]');if(!b)return;const d=b.dataset;
+ if(d.p!=null)pick(d.p);
+ else if(d.go!=null)goto(+d.go);
+ else if(d.quizstart!=null){S.view='quiz';S.q='start';S.hint=null;panel()}
+ else if(d.quiz!=null){if(QUIZ[d.quiz]){S.q=d.quiz;panel()}else{S.view='core';S.hint=+d.quiz;panel();toast(`Zvuči kao: ${W[S.hint][0].toLowerCase()}. Kreni odatle ako odgovara.`)}}
+ else if(d.stay!=null){S.view='check';panel()}
+ else if(d.before!=null){S.before=+d.before;S.after=null;S.tapped=false;panel()}
+ else if(d.tapped!=null){S.tapped=true;panel()}
+ else if(d.after!=null){S.after=+d.after;panel()}
+ else if(d.next){S.rounds.push({b:S.before,a:S.after});
+  if(d.next==='wheel')save('Krug spremljen. Izaberi ponovno.',1);
+  else{if(d.next==='alt')S.alt++;S.before=S.after;S.after=null;S.tapped=false;panel()}}
+ else if(d.save!=null){if(S.before!=null&&S.after!=null)S.rounds.push({b:S.before,a:S.after});const n=depth();save(`Spremljeno: ${wordOf(S.i,S.j,S.k).toLowerCase()}. +${n} ${bod(n)}`)}
+ else if(d.del!=null){log.splice(+d.del,1);persist();stats()}
+ else if(d.clear){if(d.clear==='ask')S.confirm=1;else{if(d.clear==='yes'){log=[];persist()}S.confirm=0}stats()}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('seg')){e.preventDefault();pick(e.target.dataset.p)}});
+document.addEventListener('input',e=>{if(e.target.id==='note')S.note=e.target.value;if(e.target.id==='task')S.task=e.target.value});
+
+document.documentElement.lang='hr';
+function start(data){S=Object.assign({i:null,j:null,k:null,view:'core',q:'start',hint:null,note:'',task:'',confirm:0,before:null,after:null,tapped:false,rounds:[],alt:0},data||{});panel();stats()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
