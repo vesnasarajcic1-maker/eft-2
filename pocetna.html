@@ -64,7 +64,8 @@ const G=[
  ['hr','Kotač vježbanja s mačkama','Nježno, raspoloženje, znoj, kratko, ritam, otpor. Videi s kanala UNREAL CG CAT.','https://claude.ai/artifact/RDx2C53oxXtUX3wv3s1wYf','vjezbanje.html',['#55b06e','#f2b81c','#e8823a','#5b8fd6','#9a74d0','#e2605a']],
  ['en','Feelings Wheel','Kotač osjećaja: radost, snaga, mir, tuga, ljutnja, strah.','https://claude.ai/artifact/CKF2WGGZDYuNLemrK4FVS3','index.html',['#f2b81c','#f08a3c','#55b06e','#5b8fd6','#e2605a','#9a74d0']],
  ['en','Procrastination Wheel','Prokrastinacija: perfekcionizam, preopterećenost, izbjegavanje, ometanje, bunt, manjak volje.','https://claude.ai/artifact/23YsV3jWYqNTMzjL5YZ8hv','procrastination.html',['#9a74d0','#5b8fd6','#3fb5a8','#f2b81c','#f0703c','#c9849a']],
- ['en','Money Resistance Wheel','Otpor prema novcu, engleska verzija.','https://claude.ai/artifact/62rsku2YMXAEPaFDCWX1Rz','money.html',['#3fa66a','#5b8fd6','#e9a800','#e8823a','#9a74d0','#e2605a']]
+ ['en','Money Resistance Wheel','Otpor prema novcu, engleska verzija.','https://claude.ai/artifact/62rsku2YMXAEPaFDCWX1Rz','money.html',['#3fa66a','#5b8fd6','#e9a800','#e8823a','#9a74d0','#e2605a']],
+ ['en','Cat Workout Wheel','Kotač vježbanja s mačkama, engleska verzija.','https://claude.ai/artifact/KRFMoCF6GTQCR31tXTjtLo','exercise.html',['#55b06e','#f2b81c','#e8823a','#5b8fd6','#9a74d0','#e2605a']]
 ];
 const cone=c=>`conic-gradient(${c.map((h,i)=>`${h} ${i*60}deg ${(i+1)*60}deg`).join(',')})`;
 const card=g=>`<a class="game" href="${g[3]}"><span class="wheel" style="background:${cone(g[5])}"></span><span><h3>${g[1]}</h3><p>${g[2]}</p><span class="tags"><span class="tag">${g[0]==='hr'?'hrvatski':'engleski'}</span><span class="tag">${g[4]}</span></span></span></a>`;
